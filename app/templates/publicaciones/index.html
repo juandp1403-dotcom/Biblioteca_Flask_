@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block titulo_pagina %}Publicaciones{% endblock %}
+{% block content %}
+<h1>Publicaciones</h1>
+<a href="{{ url_for('publicacion.add') }}" class="btn btn-primary mb-3">Crear Nueva Publicación</a>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Contenido</th>
+            <th>Usuario</th>
+            <th>Etiquetas</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for publicacion in publicaciones %}
+        <tr>
+            <td>{{ publicacion.id }}</td>
+            <td>{{ publicacion.titulo }}</td>
+            <td>{{ publicacion.contenido }}</td>
+            <td>{{ publicacion.usuario.username }}</td>
+            <td>{% for etiqueta in publicacion.etiquetas %}{{ etiqueta.nombre }} {% endfor %}</td>
+            <td>
+                <a href="{{ url_for('publicacion.detail', id=publicacion.id) }}" class="btn btn-sm btn-info">Etiquetas</a>
+                <a href="{{ url_for('publicacion.edit', id=publicacion.id) }}" class="btn btn-sm btn-warning">Editar</a>
+                <form action="{{ url_for('publicacion.delete', id=publicacion.id) }}" method="POST" style="display:inline;">
+                    <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

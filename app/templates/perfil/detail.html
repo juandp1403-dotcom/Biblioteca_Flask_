@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{%block titulo %}Perfil de {{ user.username }}{% endblock %}
+{% block content %}
+    <h2>Perfil de {{ user.username }}</h2>
+    <p><strong>Usuario:</strong> {{ user.username }}</p>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+
+    <p><strong>Descripción:</strong> {{ perfil.descripcion }}</p>
+
+    <div class="mb-4">
+        <h5>Publicaciones de {{ user.username }}</h5>
+        {% if user.publicaciones %}
+            <ul class="list-group">
+                {% for publicacion in user.publicaciones %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>{{ publicacion.titulo }}</span>
+                        <a href="{{ url_for('publicacion.detail', id=publicacion.id) }}" class="btn btn-sm btn-outline-primary">Ver</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="text-muted">Este usuario no tiene publicaciones aún.</p>
+        {% endif %}
+    </div>
+
+    {% if current_user.id == user.id %}
+        <a href="{{ url_for('perfil.editar_perfil', id=user.id) }}" class="btn btn-primary me-2">Editar Perfil</a>
+    {% else %}
+        <a href="{{ url_for('perfil.ver_perfiles') }}" class="btn btn-secondary">Volver a ver perfiles</a>
+    {% endif %}
+    
+{% endblock %}

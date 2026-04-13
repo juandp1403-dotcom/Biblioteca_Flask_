@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block titulo %}Perfiles{% endblock %}
+{% block content %}
+<h1>Perfiles creados</h1>
+{% if users %}
+  <div class="row">
+    {% for user in users %}
+      <div class="col-md-6 mb-3">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">{{ user.username }}</h5>
+            <p class="card-text"><strong>Email:</strong> {{ user.email }}</p>
+            <p class="card-text"><strong>Descripción:</strong> {{ user.perfil.descripcion if user.perfil else 'Sin perfil creado' }}</p>
+            <a href="{{ url_for('perfil.ver_perfil', id=user.id) }}" class="btn btn-sm btn-primary">Ver perfil</a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>No hay perfiles creados.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block titulo_pagina %}Lista de Usuarios{% endblock %}
+{% block content %}
+    
+    <div class="text-start">
+        <a href="{{ url_for('user.add') }}" class="btn btn-primary btn-sm mb-1">
+            <i class="bi bi-person-plus"></i> Agregar usuario
+        </a>
+    </div>
+    <input type="text" id="searchInput" class="form-control mb-3" placeholder="Buscar usuario.">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Contraseña</th> 
+            </tr>
+        </thead>
+        <tbody id="users">
+            {% for user in data %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.username }}</td>
+                    <td>{{ '*' * 10 }}</td>
+                    <td>
+                        <a href="{{ url_for('user.detail', id=user.id) }}" class="btn btn-success btn-sm mb-1">
+                            <i class="bi bi-person"></i>
+                        </a>
+                        <a href="{{ url_for('user.edit', id=user.id) }}" class="btn btn-primary btn-sm mb-1">
+                            <i class="bi bi-pencil-square"></i>
+                        </a>
+                        <a href="{{ url_for('user.delete', id=user.id) }}" class="btn btn-danger btn-sm mb-1">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <script>
+        document.getElementById('searchInput').addEventListener('keyup', function() {
+            const searchValue = this.value.toLowerCase();
+            const rows = document.querySelectorAll('#users tr');
+            rows.forEach(row => {
+                const username = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
+                if (username.includes(searchValue)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+    </script>
+ 
+{% endblock %}

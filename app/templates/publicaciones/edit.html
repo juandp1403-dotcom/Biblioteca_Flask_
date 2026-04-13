@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{%block titulo_pagina %}Editar Publicación{% endblock %}
+{% block content %}
+<h1>Editar Publicación</h1>
+<form method="POST">
+    <div class="mb-3">
+        <label for="titulo" class="form-label">Título</label>
+        <input type="text" class="form-control" id="titulo" name="titulo" value="{{ publicacion.titulo }}" required>
+    </div>
+    <div class="mb-3">
+        <label for="contenido" class="form-label">Contenido</label>
+        <textarea class="form-control" id="contenido" name="contenido" rows="5" required>{{ publicacion.contenido }}</textarea>
+    </div>
+    <div class="mb-3">
+        <label for="etiquetas" class="form-label">Etiquetas</label>
+        <select multiple class="form-select" id="etiquetas" name="etiquetas">
+            {% for etiqueta in etiquetas %}
+                <option value="{{ etiqueta.id }}" {% if etiqueta in publicacion.etiquetas %}selected{% endif %}>{{ etiqueta.nombre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Actualizar</button>
+</form>
+{% endblock %}

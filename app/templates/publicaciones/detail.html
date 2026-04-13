@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block titulo_pagina %}Etiquetas de la Publicación{% endblock %}
+{% block content %}
+<h1>Etiquetas de "{{ publicacion.titulo }}"</h1>
+<p><strong>Contenido:</strong> {{ publicacion.contenido }}</p>
+<p><strong>Autor:</strong> {{ publicacion.usuario.username }}</p>
+<div class="mb-3">
+    <h5>Etiquetas asociadas</h5>
+    {% if publicacion.etiquetas %}
+        <ul class="list-group">
+            {% for etiqueta in publicacion.etiquetas %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    {{ etiqueta.nombre }}
+                    <a href="{{ url_for('etiqueta.detail', id=etiqueta.id) }}" class="btn btn-sm btn-outline-primary">Ver publicaciones</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No hay etiquetas asignadas a esta publicación.</p>
+    {% endif %}
+</div>
+<a href="{{ url_for('publicacion.index') }}" class="btn btn-secondary">Volver a publicaciones</a>
+{% endblock %}

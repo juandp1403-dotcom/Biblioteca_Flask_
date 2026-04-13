@@ -1,0 +1,67 @@
+    <!-- Menú de Navegación -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container-fluid">
+          <a class="navbar-brand" href="/">Biblioteca</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" 
+                  aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNavDropdown">
+              <ul class="navbar-nav">
+                  {% if current_user.is_authenticated %}
+                  <!-- Usuarios -->
+                  <li class="nav-item dropdown">
+                      <a class="nav-link dropdown-toggle" href="#" id="navbarUsuarios" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                          Usuarios
+                      </a>
+                      <ul class="dropdown-menu" aria-labelledby="navbarUsuarios">
+                          <li><a class="dropdown-item" href="{{ url_for('user.index') }}">Listado</a></li>
+                          <li><a class="dropdown-item" href="{{ url_for('user.add') }}">Agregar</a></li>
+                      </ul>
+                  </li>
+                    <!-- Perfiles -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarPerfiles" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Perfiles
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarPerfiles">
+                            <li><a class="dropdown-item" href="{{ url_for('perfil.ver_perfiles') }}">Ver Perfiles</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('perfil.ver_perfil', id=current_user.id) }}">Mi Perfil</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('perfil.editar_perfil', id=current_user.id) }}">Editar Perfil</a></li>
+                        </ul>
+                    </li>
+                    <!-- Publicaciones -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarPublicaciones" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Publicaciones
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarPublicaciones">
+                            <li><a class="dropdown-item" href="{{ url_for('publicacion.index') }}">Listado</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('publicacion.add') }}">Agregar</a></li>
+                        </ul>
+                    </li>
+                    <!-- Etiquetas -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarEtiquetas" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Etiquetas
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarEtiquetas">
+                            <li><a class="dropdown-item" href="{{ url_for('etiqueta.index') }}">Listado</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('etiqueta.add') }}">Agregar</a></li>
+                        </ul>
+                    </li>
+                  {% endif %}
+              </ul>
+              {% if current_user.is_authenticated %}
+              <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                  <span class="navbar-text text-white me-3">Hola, {{ current_user.username }}</span>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link btn btn-danger btn-sm px-3 text-white" href="{{ url_for('auth.logout') }}">Cerrar sesión</a>
+                </li>
+              </ul>
+              {% endif %}
+          </div>
+      </div>
+    </nav>
